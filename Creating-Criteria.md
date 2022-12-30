@@ -16,6 +16,8 @@ Each criterion file contains a `parameters` key, which is an array of objects. T
   - This key can also be `list_of` to wrap the specified type into a `ListContainer` with the input type being `List<previous input type>`
 - `optional`: Whether this parameter is optional; defaults to `false`
 
+There is also a top-level `optional` key controlling what the default value for each `optional` key is if unspecified. Many criterias' *arguments* are not dynamic, but their values to check against may be; for example, maximum context is usually passed into the trigger method, then in the criterion conditions, some *constraints* are provided. This is where you might want all your parameters to be optional.
+
 ## Via Code
 
 You can use the `CriterionBuilder` class to create a new criterion that uses the same systems as the datapack ones. You do not have to construct the `Parameter` instances manually. You can also access the individual container instances from the `JsonPredicates` class. For example:
